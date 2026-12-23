@@ -31,7 +31,7 @@ AmebaD support is not merged upstream yet. You need:
   use the branch `plwf116` of [GoliathLabs/libretiny](https://github.com/GoliathLabs/libretiny),
   which is #403 plus these patches.
 - ltchiptool from [ltchiptool#98](https://github.com/libretiny-eu/ltchiptool/pull/98)
-  for the first flash over UART. Also install it into
+  (`c8091fb` here) for the first flash over UART. Also install it into
   `~/.platformio/penv/.libretiny`, else the build stops with
   "Unsupported family - realtek-ambd".
 
@@ -105,8 +105,9 @@ To go back, write the full backup at `0x0`.
   password). A device still running password-OTA firmware needs one transition
   install: add `password: !secret ota_password` and `allow_plaintext_upload: true`
   under `ota: encryption:`, upload once, then remove both.
-- **Flash loader:** it sends stray NAK bytes. `ambd_session.py` works around
-  this until ltchiptool skips them. Writes failed under WSL2 with usbipd; they
+- **Flash loader:** it sends stray NAK bytes. ltchiptool#98 skips them since
+  `c8091fb`, both while waiting for an ack and at the start of an XMODEM packet;
+  no workaround is needed anymore. Writes failed under WSL2 with usbipd; they
   worked with ltchiptool on native Windows.
 - **Scale:** zero point and factor are per device. Measure the raw value with
   an empty tank, then add or remove a known amount of water.
